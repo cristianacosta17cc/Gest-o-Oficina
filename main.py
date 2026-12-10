@@ -1,16 +1,27 @@
 """
-Projeto: Auto-Expert - Gestão de Oficina
+main.py
+Projeto Auto-Expert - Gestão de Oficina
 
-Programa inspirado num orçamento real de oficina.
-Permite registar veículos com matrícula, marca, modelo, versão, km,
-peças, serviços, mão de obra e orçamento com IVA, 
+Versão completa:
+- Registo de veículos com marca, modelo e versão
+- Catálogo de artigos por código
+- Preenchimento automático de artigo e preço
+- Várias peças numa só entrada com pergunta s/n
+- Desconto por artigo
+- Gestão de descontos antes de emitir fatura/estimativa
+- Mão de obra por hora e horas de trabalho
+- IVA 23%
+- Guardar dados em JSON
+- Histórico de reparações concluídas
+- Exportar orçamento/estimativa para ficheiro TXT
+""" 
 
 import json
 import os
 import re
 import math
 import shutil
-form datetime import datetime, timedate
+form datetime import datetime, timedelta
 
 from funcoes_oficina import (
     criar_dados_iniciais,
@@ -25,14 +36,16 @@ from funcoes_oficina import (
     alterar_estado,
     concluir_veiculo,
     contar_veiculos,
-    calcular_media_orcamentos
+    calcular_media_orcamentos,
     gerar_numero_orcamento,
     editar_artigo_catalogo
     procurar_artigo,
     adicionar_artigo_catalogo,
     reparacao_mais_cara,
-    eliminar_dados_veiculo
-    editar_dados_veiculo
+    eliminar_dados_veiculo,
+    editar_dados_veiculo,
+    alterar_desconto_artigo,
+    eliminar_artigo_catalogo,
 )
 
 
@@ -828,10 +841,10 @@ def menu():
         opcao = ler_inteiro("Escolha uma opção: ")
 
         if opcao == 1:
-            registar_veiculo()
+            registar_veiculo(dados)
         elif opcao == 2:
-            listar_veiculos()
-       elif opcao == 3:
+            listar_veiculos(dados)
+        elif opcao == 3:
             listar_catalogo(dados)
         elif opcao == 4:
             adicionar_artigos(dados)
