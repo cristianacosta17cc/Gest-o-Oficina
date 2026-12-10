@@ -1,0 +1,246 @@
+{
+    "contador_orcamentos": 11,
+    "catalogo_artigos": {
+        "VV890608": {
+            "descricao": "Oil System Cleaner",
+            "preco_unitario": 10.57
+        },
+        "TXECOLUB": {
+            "descricao": "Serviço ECO-LUB Dec-Lei 153/2003",
+            "preco_unitario": 0.03
+        },
+        "LX4040": {
+            "descricao": "Filtro de ar MAHLE",
+            "preco_unitario": 14.61
+        },
+        "KL1002D": {
+            "descricao": "Filtro de Combustível MAHLE",
+            "preco_unitario": 40.98
+        },
+        "LA1505": {
+            "descricao": "Filtro de habitáculo MAHLE",
+            "preco_unitario": 20.56
+        },
+        "OX351D": {
+            "descricao": "Filtro de Óleo MAHLE",
+            "preco_unitario": 14.53
+        },
+        "02024MC": {
+            "descricao": "Anilha de bujão",
+            "preco_unitario": 0.813
+        },
+        "VV908805": {
+            "descricao": "SynPower XL-III C3 0W-30",
+            "preco_unitario": 16.65
+        },
+        "VV908809": {
+            "descricao": "Valvolina 75W",
+            "preco_unitario": 15.57
+        },
+        "ST": {
+            "descricao": "Serviço Técnico / Mão de obra",
+            "preco_unitario": 32.5
+        }
+    },
+    "oficina": {},
+    "historico": [
+        {
+            "cliente": "Cliente de demonstração",
+            "marca": "KIA",
+            "modelo": "RIO IV",
+            "versao": "1.4 CRDI 77",
+            "km": 185000,
+            "pecas": [
+                {
+                    "codigo": "VV890608",
+                    "descricao": "Oil System Cleaner",
+                    "quantidade": 1.0,
+                    "preco_unitario": 10.57,
+                    "desconto": 0.0,
+                    "valor_bruto": 10.57,
+                    "valor_desconto": 0.0,
+                    "total": 10.57
+                },
+                {
+                    "codigo": "TXECOLUB",
+                    "descricao": "Serviço ECO-LUB Dec-Lei 153/2003",
+                    "quantidade": 1.0,
+                    "preco_unitario": 0.03,
+                    "desconto": 0.0,
+                    "valor_bruto": 0.03,
+                    "valor_desconto": 0.0,
+                    "total": 0.03
+                },
+                {
+                    "codigo": "LX4040",
+                    "descricao": "Filtro de ar MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 14.61,
+                    "desconto": 0.0,
+                    "valor_bruto": 14.61,
+                    "valor_desconto": 0.0,
+                    "total": 14.61
+                },
+                {
+                    "codigo": "KL1002D",
+                    "descricao": "Filtro de Combustível MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 40.98,
+                    "desconto": 0.0,
+                    "valor_bruto": 40.98,
+                    "valor_desconto": 0.0,
+                    "total": 40.98
+                },
+                {
+                    "codigo": "LA1505",
+                    "descricao": "Filtro de habitáculo MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 20.56,
+                    "desconto": 0.0,
+                    "valor_bruto": 20.56,
+                    "valor_desconto": 0.0,
+                    "total": 20.56
+                },
+                {
+                    "codigo": "OX351D",
+                    "descricao": "Filtro de Óleo MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 14.53,
+                    "desconto": 0.0,
+                    "valor_bruto": 14.53,
+                    "valor_desconto": 0.0,
+                    "total": 14.53
+                },
+                {
+                    "codigo": "02024MC",
+                    "descricao": "Anilha de bujão",
+                    "quantidade": 1.0,
+                    "preco_unitario": 0.813,
+                    "desconto": 0.0,
+                    "valor_bruto": 0.813,
+                    "valor_desconto": 0.0,
+                    "total": 0.813
+                },
+                {
+                    "codigo": "VV908805",
+                    "descricao": "SynPower XL-III C3 0W-30",
+                    "quantidade": 5.3,
+                    "preco_unitario": 16.65,
+                    "desconto": 0.0,
+                    "valor_bruto": 88.24499999999999,
+                    "valor_desconto": 0.0,
+                    "total": 88.24499999999999
+                },
+                {
+                    "codigo": "TXECOLUB",
+                    "descricao": "Serviço ECO-LUB Dec-Lei 153/2003",
+                    "quantidade": 5.3,
+                    "preco_unitario": 0.07,
+                    "desconto": 0.0,
+                    "valor_bruto": 0.371,
+                    "valor_desconto": 0.0,
+                    "total": 0.371
+                },
+                {
+                    "codigo": "VV908809",
+                    "descricao": "Valvolina 75W",
+                    "quantidade": 1.8,
+                    "preco_unitario": 15.57,
+                    "desconto": 0.0,
+                    "valor_bruto": 28.026,
+                    "valor_desconto": 0.0,
+                    "total": 28.026
+                }
+            ],
+            "mao_obra_hora": 32.5,
+            "horas_trabalho": 2.75,
+            "estado": "Concluído",
+            "orcamento": "EST2026/009",
+            "matricula": "11-AA-11"
+        },
+        {
+            "cliente": "Cliente de demonstração",
+            "marca": "KIA",
+            "modelo": "PICANTO",
+            "versao": "1.0",
+            "km": 135000,
+            "pecas": [
+                {
+                    "codigo": "LX4040",
+                    "descricao": "Filtro de ar MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 14.61,
+                    "desconto": 10.0,
+                    "valor_bruto": 14.61,
+                    "valor_desconto": 1.461,
+                    "total": 13.149
+                },
+                {
+                    "codigo": "LA1505",
+                    "descricao": "Filtro de habitáculo MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 20.56,
+                    "desconto": 0.0,
+                    "valor_bruto": 20.56,
+                    "valor_desconto": 0.0,
+                    "total": 20.56
+                },
+                {
+                    "codigo": "OX351D",
+                    "descricao": "Filtro de Óleo MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 14.53,
+                    "desconto": 0.0,
+                    "valor_bruto": 14.53,
+                    "valor_desconto": 0.0,
+                    "total": 14.53
+                },
+                {
+                    "codigo": "02024MC",
+                    "descricao": "Anilha de bujão",
+                    "quantidade": 1.0,
+                    "preco_unitario": 0.813,
+                    "desconto": 0.0,
+                    "valor_bruto": 0.813,
+                    "valor_desconto": 0.0,
+                    "total": 0.813
+                },
+                {
+                    "codigo": "VV908805",
+                    "descricao": "SynPower XL-III C3 0W-30",
+                    "quantidade": 6.0,
+                    "preco_unitario": 16.65,
+                    "desconto": 0.0,
+                    "valor_bruto": 99.89999999999999,
+                    "valor_desconto": 0.0,
+                    "total": 99.89999999999999
+                },
+                {
+                    "codigo": "LX4040",
+                    "descricao": "Filtro de ar MAHLE",
+                    "quantidade": 1.0,
+                    "preco_unitario": 14.61,
+                    "desconto": 0.0,
+                    "valor_bruto": 14.61,
+                    "valor_desconto": 0.0,
+                    "total": 14.61
+                },
+                {
+                    "codigo": "VV908809",
+                    "descricao": "Valvolina 75W",
+                    "quantidade": 2.0,
+                    "preco_unitario": 15.57,
+                    "desconto": 5.0,
+                    "valor_bruto": 31.14,
+                    "valor_desconto": 1.5570000000000002,
+                    "total": 29.583000000000002
+                }
+            ],
+            "mao_obra_hora": 35.0,
+            "horas_trabalho": 5.0,
+            "estado": "Concluído",
+            "orcamento": "EST2026/010",
+            "matricula": "33-RH-65"
+        }
+    ]
+}
