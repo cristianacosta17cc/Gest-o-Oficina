@@ -11,7 +11,8 @@ Versão completa:
 - Gestão de descontos antes de emitir fatura/estimativa
 - Mão de obra por hora e horas de trabalho
 - IVA 23%
-- Guardar dados em JSON
+- Guardar dados em JSON com cópia de segurança automática
+- Recuperação dos dados através de cópia de segurança
 - Histórico de reparações concluídas
 - Exportar orçamento/estimativa para ficheiro TXT
 """ 
@@ -41,7 +42,6 @@ from funcoes_oficina import (
     editar_artigo_catalogo,
     procurar_artigo,
     adicionar_artigo_catalogo,
-    eliminar_dados_veiculo,
     editar_dados_veiculo,
     alterar_desconto_artigo,
     eliminar_artigo_catalogo,
@@ -868,6 +868,7 @@ def menu():
         elif opcao == 14:
             gerir_agenda(dados)
         elif opcao == 0:
+            guardar_dados(dados)
             print(f"Obrigado por utilizar o Auto-Expert. A sair...")
             break
         else:
