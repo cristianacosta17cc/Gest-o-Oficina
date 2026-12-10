@@ -21,7 +21,7 @@ import os
 import re
 import math
 import shutil
-form datetime import datetime, timedelta
+from datetime import datetime, timedelta
 
 from funcoes_oficina import (
     criar_dados_iniciais,
@@ -38,10 +38,9 @@ from funcoes_oficina import (
     contar_veiculos,
     calcular_media_orcamentos,
     gerar_numero_orcamento,
-    editar_artigo_catalogo
+    editar_artigo_catalogo,
     procurar_artigo,
     adicionar_artigo_catalogo,
-    reparacao_mais_cara,
     eliminar_dados_veiculo,
     editar_dados_veiculo,
     alterar_desconto_artigo,
