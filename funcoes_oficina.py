@@ -4,6 +4,7 @@ Funções de processamento do projeto.
 """
 
 from decimal import Decimal, ROUND_HALF_UP
+from datetime import datetime
 
 IVA = Decimal("0.23")
 CENTIMOS = Decimal("0.01")
@@ -175,6 +176,10 @@ def alterar_desconto_artigo(oficina, matricula, indice_artigo, novo_desconto):
     """
     Altera desconto de artigo já registado.
     """
+    desconto = _decimal(novo_desconto)
+    if not desconto.is_finite() or desconto < 0 or desconto > 100:
+        raise ValueError("O desconto deve estar entre 0 e 100%.")
+        
     if matricula not in oficina:
         return False
 
@@ -186,10 +191,10 @@ def alterar_desconto_artigo(oficina, matricula, indice_artigo, novo_desconto):
     valor_bruto, valor_desconto, total = calcular_total_linha(
         artigo["quantidade"],
         artigo["preco_unitario"],
-        novo_desconto
+        desconto
     )
 
-    artigo["desconto"] = novo_desconto
+    artigo["desconto"] = float(desconto)
     artigo["valor_bruto"] = valor_bruto
     artigo["valor_desconto"] = valor_desconto
     artigo["total"] = total
@@ -334,14 +339,11 @@ def calcular_media_orcamentos(oficina):
 
 
 def gerar_numero_orcamento(dados):
-    """
-    Gera número automático de orçamento.
-    """
-    numero = f"EST2026/{dados['contador_orcamentos']:03d}"
+    """Gera número automático de orçamento."""
+    ano = datetime.now().year
+    numero = f"EST{ano}/{dados['contador_orcamentos']:03d}"
     dados["contador_orcamentos"] += 1
-
     return numero
-
 
 
 def editar_artigo_catalogo(catalogo, codigo, nova_descricao, novo_preco):
