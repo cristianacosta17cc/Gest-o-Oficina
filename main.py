@@ -3,21 +3,39 @@ Projeto: Auto-Expert - Gestão de Oficina
 
 Programa inspirado num orçamento real de oficina.
 Permite registar veículos com matrícula, marca, modelo, versão, km,
-peças, serviços, mão de obra e orçamento com IVA.
-"""
+peças, serviços, mão de obra e orçamento com IVA, 
+
+import json
+import os
+import re
+import math
+import shutil
+form datetime import datetime, timedate
 
 from funcoes_oficina import (
+    criar_dados_iniciais,
     adicionar_veiculo,
     adicionar_peca_ao_veiculo,
     atualizar_mao_obra,
     calcular_orcamento,
+    calcular_total_linha,
     calcular_faturacao_total,
     reparacao_mais_cara,
-    remover_veiculo,
     procurar_veiculo,
     alterar_estado,
+    concluir_veiculo,
     contar_veiculos,
     calcular_media_orcamentos
+    gerar_numero_orcamento,
+    editar_artigo_catalogo
+    procurar_artigo,
+    adicionar_artigo_catalogo,
+    reparacao_mais_cara,
+    eliminar_dados_veiculo
+    editar_dados_veiculo
+
+
+
 )
 
 
