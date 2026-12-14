@@ -30,10 +30,9 @@ A Inteligência Artificial ajudou a rever a estrutura do programa e a identifica
 
 
 ### 5. Novos módulos solicitados
-**Pedido:** Acrescentar entrada e saída de viaturas, gestão de stock, agenda de revisões, orçamentos, documentos de faturação e uma base de dados SQLite.
+**Pedido:** AMelhorar a gestão da oficina, incluindo a gestão de viaturas, catálogo de peças e serviços, orçamentos, documentos e agenda de revisões.
 
-**Resultado:** Foram acrescentados registos de entrada/saída, movimentos de viaturas, consulta e reposição de stock com desconto automático quando as peças são associadas a uma reparação, agenda de revisões, emissão e consulta de documentos internos de faturação e persistência SQLite.
-
+**Resultado:** Foram desenvolvidas funcionalidades de gestão de veículos, catálogo de peças e serviços, orçamentos, documentos internos de estimativa e agenda de revisões. Os dados são guardados em ficheiros JSON.
 
 
 ### Melhoria da agenda de revisões
