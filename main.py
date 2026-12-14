@@ -68,8 +68,9 @@ def carregar_dados():
                 with open(backup, "r", encoding="utf-8") as ficheiro:
                     dados = json.load(ficheiro)
                 print("Aviso: o ficheiro principal estava danificado. Foram recuperados os dados da cópia de segurança.")
-                return dados
-            except (OSError, json.JSONDecodeError):
+                guardar_dados(dados)
+                return dados            
+                except (OSError, json.JSONDecodeError):
                 pass
         raise RuntimeError(
             "O ficheiro de dados está danificado e não existe uma cópia de segurança válida. "
@@ -493,7 +494,7 @@ def emitir_fatura_estimativa(dados):
 def gerir_catalogo(dados):
     """Menu para editar ou eliminar artigos do catálogo."""
     catalogo = dados["catalogo_artigos"]
-    print("\\n========== GERIR CATÁLOGO ==========")
+    print("\n========== GERIR CATÁLOGO ==========")
     print("1 - Editar artigo")
     print("2 - Eliminar artigo")
     print("0 - Voltar")
@@ -531,7 +532,7 @@ def gerir_catalogo(dados):
 def editar_veiculo_menu(dados):
     """Permite corrigir os dados de um veículo ativo."""
     oficina = dados["oficina"]
-    print("\\n========== EDITAR DADOS DO VEÍCULO ==========")
+    print("\n========== EDITAR DADOS DO VEÍCULO ==========")
     matricula = ler_matricula("Matrícula do veículo: ")
     if matricula not in oficina:
         print("Erro: veículo não encontrado na oficina.")
@@ -721,7 +722,7 @@ def gerir_agenda(dados):
     dados.setdefault("agenda", [])
 
     while True:
-        print("\\n========== AGENDA DE REVISÕES ==========")
+        print("\n========== AGENDA DE REVISÕES ==========")
         print("1 - Marcar revisão")
         print("2 - Consultar agenda")
         print("3 - Marcar revisão como realizada")
@@ -758,21 +759,21 @@ def gerir_agenda(dados):
 
         elif opcao == 2:
             marcacoes = sorted(
-                enumerate(dados["agenda"], start=1),
+                enumerate(dados["agenda"]),
                 key=lambda item: (item[1].get("data", ""), item[1].get("matricula", ""))
             )
-            print("\\n================ AGENDA DA OFICINA ================")
+            print("\n================ AGENDA DA OFICINA ================")
             if not marcacoes:
                 print("Não existem revisões agendadas.")
             else:
-                for numero, marcacao in marcacoes:
+                for numero, (indice_original, marcacao) in enumerate(marcacoes, start=1):
                     try:
                         data_legivel = datetime.strptime(
                             marcacao["data"], "%Y-%m-%d"
                         ).strftime("%d/%m/%Y")
                     except (ValueError, KeyError):
                         data_legivel = marcacao.get("data", "Sem data")
-                    print(f"\\n{numero}. {data_legivel} | Matrícula: {marcacao.get('matricula', '-')}")
+                    print(f"\n{numero}. {data_legivel} | Matrícula: {marcacao.get('matricula', '-')}")
                     print(f"   Nota: {marcacao.get('nota', marcacao.get('tipo', 'Sem nota'))}")
                     print(f"   Estado: {marcacao.get('estado', 'Agendada')}")
             print("===================================================")
@@ -785,10 +786,7 @@ def gerir_agenda(dados):
 
             marcacoes = sorted(
                 enumerate(dados["agenda"]),
-                key=lambda item: (
-                    item[1].get("data", ""),
-                    item[1].get("matricula", "")
-                )
+                key=lambda item: (item[1].get("data", ""), item[1].get("matricula", "") )
             )
 
             for numero, (indice_original, marcacao) in enumerate(marcacoes, start=1):
