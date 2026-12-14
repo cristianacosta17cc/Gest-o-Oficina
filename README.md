@@ -2,6 +2,10 @@
 
 Projeto individual desenvolvido em Python para apoiar a gestão de uma oficina automóvel.
 
+## Tema escolhido
+
+Tema livre: Sistema de gestão de oficina automóvel.
+
 ## Funcionalidades
 
 - Registo de veículos com matrícula, marca, modelo, versão, quilómetros e cliente.
@@ -87,7 +91,6 @@ As sugestões foram analisadas e verificadas antes de serem integradas no projet
 - Não existe uma base de dados multiutilizador.
 - A taxa de IVA está definida no código a 23%.
 - Não existe integração com sistemas externos de faturação.
-- O ficheiro SQLite eventualmente presente no repositório não é utilizado pelo programa nesta versão.
 
 ## Nota sobre faturação
 
