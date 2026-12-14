@@ -177,9 +177,10 @@ def alterar_desconto_artigo(oficina, matricula, indice_artigo, novo_desconto):
     Altera desconto de artigo já registado.
     """
     desconto = _decimal(novo_desconto)
+
     if not desconto.is_finite() or desconto < 0 or desconto > 100:
         raise ValueError("O desconto deve estar entre 0 e 100%.")
-        
+
     if matricula not in oficina:
         return False
 
@@ -200,8 +201,6 @@ def alterar_desconto_artigo(oficina, matricula, indice_artigo, novo_desconto):
     artigo["total"] = total
 
     return True
-
-
 def atualizar_mao_obra(oficina, matricula, valor_hora, horas_trabalho):
     """
     Atualiza mão de obra.
