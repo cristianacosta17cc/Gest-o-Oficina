@@ -68,9 +68,15 @@ def carregar_dados():
                 with open(backup, "r", encoding="utf-8") as ficheiro:
                     dados = json.load(ficheiro)
                 print("Aviso: o ficheiro principal estava danificado. Foram recuperados os dados da cópia de segurança.")
-                guardar_dados(dados)
+                temporario = FICHEIRO_DADOS + ".tmp"
+                with open(temporario, "w", encoding="utf-8") as ficheiro:
+                json.dump(dados, ficheiro, indent=4, ensure_ascii=False)
+                ficheiro.flush()
+                os.fsync(ficheiro.fileno())
+                
+                os.replace(temporario, FICHEIRO_DADOS)                
                 return dados            
-                except (OSError, json.JSONDecodeError):
+            except (OSError, json.JSONDecodeError):
                 pass
         raise RuntimeError(
             "O ficheiro de dados está danificado e não existe uma cópia de segurança válida. "
