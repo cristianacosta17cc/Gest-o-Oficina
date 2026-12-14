@@ -777,45 +777,46 @@ def gerir_agenda(dados):
                     print(f"   Estado: {marcacao.get('estado', 'Agendada')}")
             print("===================================================")
 
-        elif opcao == 3:
+        
+        elif opcao in (3, 4):
             if not dados["agenda"]:
                 print("Não existem marcações.")
                 continue
-            for numero, marcacao in enumerate(dados["agenda"], start=1):
+
+            marcacoes = sorted(
+                enumerate(dados["agenda"]),
+                key=lambda item: (
+                    item[1].get("data", ""),
+                    item[1].get("matricula", "")
+                )
+            )
+
+            for numero, (indice_original, marcacao) in enumerate(marcacoes, start=1):
                 print(
                     f"{numero} - {marcacao.get('data', '')} | "
                     f"{marcacao.get('matricula', '')} | "
                     f"{marcacao.get('nota', marcacao.get('tipo', ''))} | "
                     f"{marcacao.get('estado', 'Agendada')}"
                 )
-            numero = ler_inteiro("Número da marcação realizada: ")
-            if 1 <= numero <= len(dados["agenda"]):
-                dados["agenda"][numero - 1]["estado"] = "Realizada"
-                guardar_dados(dados)
-                print("Marcação atualizada.")
+
+            if opcao == 3:
+                numero = ler_inteiro("Número da marcação realizada: ")
+            else:
+                numero = ler_inteiro("Número da marcação a eliminar: ")
+
+            if 1 <= numero <= len(marcacoes):
+                indice_original = marcacoes[numero - 1][0]
+
+                if opcao == 3:
+                    dados["agenda"][indice_original]["estado"] = "Realizada"
+                    guardar_dados(dados)
+                    print("Marcação atualizada.")
+                else:
+                    removida = dados["agenda"].pop(indice_original)
+                    guardar_dados(dados)
+                    print(f"Marcação de {removida.get('matricula', '')} eliminada.")
             else:
                 print("Número de marcação inválido.")
-
-        elif opcao == 4:
-            if not dados["agenda"]:
-                print("Não existem marcações.")
-                continue
-            for numero, marcacao in enumerate(dados["agenda"], start=1):
-                print(
-                    f"{numero} - {marcacao.get('data', '')} | "
-                    f"{marcacao.get('matricula', '')} | "
-                    f"{marcacao.get('nota', marcacao.get('tipo', ''))}"
-                )
-            numero = ler_inteiro("Número da marcação a eliminar: ")
-            if 1 <= numero <= len(dados["agenda"]):
-                removida = dados["agenda"].pop(numero - 1)
-                guardar_dados(dados)
-                print(f"Marcação de {removida.get('matricula', '')} eliminada.")
-            else:
-                print("Número de marcação inválido.")
-        else:
-            print("Opção inválida.")
-
 
 def menu():
     dados = carregar_dados ()
