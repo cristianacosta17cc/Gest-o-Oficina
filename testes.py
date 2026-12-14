@@ -49,7 +49,8 @@ class TestesAutoExpert(unittest.TestCase):
         self.assertTrue(editar_dados_veiculo(oficina, "AA-00-AA", "B", "KIA", "RIO", "1.4", 20))
         self.assertEqual(oficina["AA-0acrescento não 0-AA"]["cliente"], "B")
         self.assertEqual(oficina["AA-00-AA"]["km"], 20)
-            def test_alterar_desconto_artigo(self):
+        
+    def test_alterar_desconto_artigo(self):
         oficina = {
             "AA-00-AA": {
                 "pecas": [
