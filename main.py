@@ -835,7 +835,9 @@ def menu():
         print(f"12 - Listar histórico")
         print(f"13 - Relatório da oficina")
         print("14 - Agenda de revisões")
-        print(f"0 - Sair")
+        print("15 - Editar dados de veículo")
+        print("16 - Gerir catálogo de artigos")
+        print("0 - Sair")
 
         opcao = ler_inteiro("Escolha uma opção: ")
 
@@ -867,13 +869,14 @@ def menu():
             mostrar_relatorio(dados)
         elif opcao == 14:
             gerir_agenda(dados)
+        elif opcao == 15:
+            editar_veiculo_menu(dados)
+        elif opcao == 16:
+            gerir_catalogo(dados)
         elif opcao == 0:
             guardar_dados(dados)
             print(f"Obrigado por utilizar o Auto-Expert. A sair...")
             break
-        else:
-            print(f"Opção inválida. Tente novamente.")
-
 
 if __name__ == "__main__":
     menu()
