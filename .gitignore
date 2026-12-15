@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ficheiros de dados temporários e cópias de segurança
+dados_oficina.json.bak
+dados_oficina.json.tmp
+auto_expert.db
+orcamento_*.txt
